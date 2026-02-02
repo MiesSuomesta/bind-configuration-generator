@@ -1,0 +1,23 @@
+[zone]
+domain = "internaldomain.org"
+# Nameserver's IP
+ip = "192.168.1.100"
+ttl = 300
+
+[network]
+subnet = "192.168.0.0/16"
+gateway = "192.168.1.1"
+
+[[device]]
+name = "kone-a"
+ip = "192.168.1.50"
+mac = "AA:BB:CC:DD:EE:FF"
+description = "Paxsudos IT's The Serveri for Git, Mail, Proxy, Cloud, WWW"
+aliases = ["mail", "info", "media", "pilvi"]
+
+[[device]]
+name = "kone-b"
+ip = "192.168.1.60"
+mac = "AA:BB:CC:DD:EE:FF"
+description = "NAS server"
+aliases = ["storage", "nas"]
