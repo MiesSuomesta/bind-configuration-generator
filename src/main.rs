@@ -1,8 +1,6 @@
 
 use anyhow::Result;
-use bind_generator::config::{Config, Device};
 use bind_generator::bindgen::generate_bind_forward;
-use bind_generator::bindgen::generate_bind_reverse;
 use bind_generator::config_parser;
 use std::fs;
 

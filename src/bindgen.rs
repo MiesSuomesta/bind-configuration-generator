@@ -1,7 +1,7 @@
 use crate::config::{Config, Device};
 use crate::comment::device_comment;
 
-fn reverse_ptr(dev: &Device, domain: &str) -> Option<String> {
+fn reverse_ptr(dev: &Device) -> Option<String> {
     let parts: Vec<&str> = dev.ip.split('.').collect();
     if parts.len() != 4 {
         return None;
@@ -15,9 +15,6 @@ fn reverse_ptr(dev: &Device, domain: &str) -> Option<String> {
 
 pub fn generate_bind_reverse(cfg: &Config) -> String {
     let mut out = String::new();
-
-    // Reverse zone name for /16
-    let zone_name = "168.192.in-addr.arpa";
 
     // Header
     out.push_str(&format!(
@@ -47,7 +44,7 @@ pub fn generate_bind_reverse(cfg: &Config) -> String {
 
     // Devices
     for dev in &cfg.device {
-        if let Some(ptr) = reverse_ptr(dev, &cfg.zone.domain) {
+        if let Some(ptr) = reverse_ptr(dev) {
             out.push_str(&device_comment(dev, &cfg.zone));
             out.push('\n');
 
